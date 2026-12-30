@@ -192,7 +192,7 @@ export const extras = [
 export const school =
   'I’m in the Honors College at UT San Antonio, on the Cyber Operations track, with a 4.00 GPA. I graduate in May 2029.'
 
-export const life = { intro: 'My hobbies, my favorite places and the people I spend time with.' }
+export const life = { intro: 'A few things from outside class and work.' }
 
 // MY LIFE: how to fill it in
 // 1. Put a photo in src/assets/life/ named after a slot below, such as hobby-1.jpg (jpg, png or webp; not HEIC).
@@ -200,10 +200,40 @@ export const life = { intro: 'My hobbies, my favorite places and the people I sp
 // Empty slots only show while you run `pnpm dev`. The real site shows a slot once it has a photo and a title.
 // `idea` is a prompt for you and is never published. Copy a line to add another slot.
 export const slots = [
-  { photo: 'hobby-1', title: '', story: '', idea: 'A hobby you’d talk about for an hour' },
-  { photo: 'hobby-2', title: '', story: '', idea: 'Another hobby, mid-action' },
-  { photo: 'place', title: '', story: '', idea: 'A place you keep going back to' },
-  { photo: 'food', title: '', story: '', idea: 'Something you cook or always order' },
-  { photo: 'people', title: '', story: '', idea: 'Friends, family or a pet' },
+  {
+    photo: 'hobby-1',
+    title: 'Taking pictures of flowers',
+    story: 'Got sniped by a friend while photographing the flowers',
+    alt: 'Vian making a peace sign and holding up a phone beside a wall of colorful flowers',
+    idea: 'A hobby you’d talk about for an hour',
+  },
+  {
+    photo: 'hobby-2',
+    title: 'Reading',
+    story: 'Books are a great way to learn and grow',
+    alt: 'Vian in a black hoodie, looking down at an open book',
+    idea: 'Another hobby, mid-action',
+  },
+  {
+    photo: 'place',
+    title: 'Realize LIVE',
+    story: 'Detroit, Michigan with the team',
+    alt: 'Eight people wearing conference badges in front of a large Realize LIVE sign',
+    idea: 'A place you keep going back to',
+  },
+  {
+    photo: 'food',
+    title: 'Cafe Asian',
+    story: 'Chinese food is the way to go',
+    alt: 'A takeout box of white rice, leafy greens and glazed fried pieces in a red sauce',
+    idea: 'Something you cook or always order',
+  },
+  {
+    photo: 'people',
+    title: 'Hackathons',
+    story: 'Dinner before the hackathon day',
+    alt: 'A big group of friends smiling around a long restaurant table',
+    idea: 'Friends, family or a pet',
+  },
   { photo: 'lately', title: '', story: '', idea: 'What you’re playing, reading or listening to' },
 ]
