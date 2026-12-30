@@ -7,6 +7,7 @@ export const links = {
   email: 'vianchen369@gmail.com',
   github: 'https://github.com/Mystery335',
   linkedin: 'https://www.linkedin.com/in/vian-chen/',
+  devpost: 'https://devpost.com/Mystery335',
   resume,
 }
 
@@ -22,7 +23,7 @@ export const photo = { src: portrait, alt: 'Vian Chen at the Siemens Realize LIV
 export const hero = {
   name: 'Vian Chen',
   intro:
-    'I study computer science and cyber operations at UT San Antonio, and I intern at Siemens. I wrote the code for a robot that won first place out of more than 220 teams. I graduate in May 2029.',
+    'I study computer science and cyber operations at UT San Antonio. I graduate in May 2029.',
 }
 
 // The rooms of the building on the home page. `x` and `y` are the back corner of each 6 by 6 room.
@@ -32,7 +33,7 @@ export const rooms = [
     name: 'Experience',
     x: 0,
     y: 0,
-    text: 'Siemens, the campus network team and a summer of door hardware.',
+    text: 'All my work expertise and experience.',
     href: '#/work',
     action: 'See my jobs',
   },
@@ -41,7 +42,7 @@ export const rooms = [
     name: 'AgentBox',
     x: 6,
     y: 0,
-    text: 'It checks that a rewritten program still gives the same answers.',
+    text: 'Rewrites old code to improve efficiency and readability.',
     href: '#/work/agentbox',
     action: 'Open AgentBox',
   },
@@ -59,7 +60,7 @@ export const rooms = [
     name: 'My Life',
     x: 6,
     y: 6,
-    text: 'The stuff that isn’t on my résumé.',
+    text: 'A glimpse into my personal life and interests.',
     href: '#/my-life',
     action: 'Open My Life',
   },
@@ -71,7 +72,7 @@ export const jobs = [
     org: 'Siemens Digital Industries Software',
     role: 'Business Development & Marketing Intern',
     dates: 'August 2026 to now',
-    text: 'I’m building one place for the sales team to look up software downloads. I also test the microcredentials students earn in the Siemens Design Challenge.',
+    text: 'I’m building an automated dashboard for the sales team to store sales data. I also test the microcredentials students earn in the Siemens Design Challenge.',
   },
   {
     id: 'utsa',
@@ -121,7 +122,7 @@ export const robot = {
     'This is a simplified drawing, one motion at a time. On the real robot, the lifts and the pickup mechanism can move together.',
   resultTitle: 'We won',
   result:
-    'We were the first U.S. team to reach the final round of the Siemens Immersive Design Challenge, and we took first place out of more than 220 teams from over 50 countries.',
+    'We were the first U.S. team to reach the final round of the Siemens Immersive Design Challenge 2026, and we took first place out of more than 220 teams from over 50 countries.',
 }
 
 export const agentbox = {
@@ -151,7 +152,7 @@ export const projects = [
   {
     id: 'blueprint',
     name: 'Blueprint',
-    text: 'Four of us had 24 hours at RowdyHacks. We built a planner that turns a rough project idea into milestones and a task board.',
+    text: 'Four of us had 24 hours at RowdyHacks. We built an AI-powered platform that turns a rough project idea into milestones and a task board.',
     link: 'https://github.com/William-Chen07/Blueprint',
   },
   {
@@ -167,7 +168,7 @@ export const projects = [
   {
     id: 'acm',
     name: 'ACM UTSA website',
-    text: 'I built most of our chapter’s new site in Next.js. It replaced an outdated one full of broken links.',
+    text: 'I built most of our chapter’s new site in Next.js. It replaced an outdated one.',
   },
 ]
 
@@ -176,7 +177,7 @@ export const extras = [
   {
     id: 'camera',
     title: 'Running the stream',
-    text: 'I produce the livestreams for ACM UTSA. That’s more than 10 workshops, hackathons and conferences, including RowdyHacks and Rowdy CyberCon.',
+    text: 'I produce livestreams for ACM UTSA. That’s more than 10 workshops, hackathons and conferences, including RowdyHacks and Rowdy CyberCon.',
   },
   {
     id: 'books',
@@ -210,13 +211,13 @@ export const slots = [
   {
     photo: 'hobby-2',
     title: 'Reading',
-    story: 'Books are a great way to learn and grow',
+    story: 'Books are awesome! Reading the 12 Week Year',
     alt: 'Vian in a black hoodie, looking down at an open book',
     idea: 'Another hobby, mid-action',
   },
   {
     photo: 'place',
-    title: 'Realize LIVE',
+    title: 'Realize LIVE 2026',
     story: 'Detroit, Michigan with the team',
     alt: 'Eight people wearing conference badges in front of a large Realize LIVE sign',
     idea: 'A place you keep going back to',
@@ -224,16 +225,15 @@ export const slots = [
   {
     photo: 'food',
     title: 'Cafe Asian',
-    story: 'Chinese food is the way to go',
+    story: 'General Tso’s Chicken is the best!',
     alt: 'A takeout box of white rice, leafy greens and glazed fried pieces in a red sauce',
     idea: 'Something you cook or always order',
   },
   {
     photo: 'people',
     title: 'Hackathons',
-    story: 'Dinner before the hackathon day',
+    story: 'Dinner right before HackUTD 2026',
     alt: 'A big group of friends smiling around a long restaurant table',
     idea: 'Friends, family or a pet',
   },
-  { photo: 'lately', title: '', story: '', idea: 'What you’re playing, reading or listening to' },
 ]
