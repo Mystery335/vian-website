@@ -42,7 +42,7 @@ export const rooms = [
     name: 'AgentBox',
     x: 6,
     y: 0,
-    text: 'Rewrites old code to improve efficiency and readability.',
+    text: 'Modernizes old code and proves it still gives the same answers.',
     href: '#/work/agentbox',
     action: 'Open AgentBox',
   },
@@ -72,7 +72,7 @@ export const jobs = [
     org: 'Siemens Digital Industries Software',
     role: 'Business Development & Marketing Intern',
     dates: 'August 2026 to now',
-    text: 'I’m building an automated dashboard for the sales team to store sales data. I also test the microcredentials students earn in the Siemens Design Challenge.',
+    text: 'I built a data platform that automates the sales team’s access to software download information. I also test microcredentials and write blog posts for the Siemens Design Challenge.',
   },
   {
     id: 'utsa',
@@ -158,7 +158,7 @@ export const projects = [
   {
     id: 'traffic',
     name: 'Attack traffic in Splunk',
-    text: 'I traced the attacks in the CICIDS2017 dataset to 11 hosts. One web server took over 99% of the malicious traffic.',
+    text: 'I analyzed the attacks in the CICIDS2017 dataset and found the 11 hosts they hit. One web server took over 99% of the malicious traffic.',
   },
   {
     id: 'home-lab',
