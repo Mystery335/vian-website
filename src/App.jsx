@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { agentbox, robot } from './content'
 import { revealFrom } from './motion'
+import { pages } from './pages'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Life from './components/Life'
@@ -10,81 +11,104 @@ import Projects from './components/Projects'
 import CaseFile from './components/CaseFile'
 import Contact from './components/Contact'
 
-const homeTitle = document.title
-// The original job and project URLs are bookmarked, so keep them working.
-const pages = {
-  '#/work': { title: 'Experience', content: <Experience /> },
-  '#/experience': { title: 'Projects', content: <Projects standalone />, current: '#projects' },
-  '#/my-life': { title: 'My Life', content: <Life /> },
-  '#about': { title: 'My Life', content: <Life />, current: '#/my-life' },
+// Home isn't listed: it shows the building and the projects
+const contents = {
+  '/work': { content: <Experience /> },
+  '/my-life': { content: <Life /> },
   ...Object.fromEntries(
     [robot, agentbox].map((project) => [
-      '#/work/' + project.id,
-      {
-        title: project.name,
-        current: '#projects',
-        content: <CaseFile key={project.id} project={project} />,
-      },
+      '/work/' + project.id,
+      { current: '/#projects', content: <CaseFile key={project.id} project={project} /> },
     ]),
   ),
 }
+const missing = {
+  content: (
+    <div className="wrap page-title">
+      <h1>Page not found</h1>
+      <p>There’s nothing at this address.</p>
+      <div className="buttons">
+        <a className="button" href="/">
+          Go to the home page
+        </a>
+      </div>
+    </div>
+  ),
+}
+const pageAt = (path) => (path === '/' ? undefined : (contents[path] ?? missing))
+
+const here = () => ({
+  path: window.location.pathname.replace(/(.)\/$/, '$1'),
+  hash: window.location.hash,
+})
+
+// Scrolls to where the address points, or back to the place this history entry remembers
+const settle = (hash, { first = false, behavior = 'auto' } = {}) => {
+  const y = first ? undefined : window.history.state?.y
+  const anchor = ['#projects', '#contact'].includes(hash) && document.getElementById(hash.slice(1))
+  if (y !== undefined) {
+    document.getElementById('main').focus({ preventScroll: true })
+    window.scrollTo({ top: y, behavior })
+  } else if (anchor) {
+    anchor.focus({ preventScroll: true })
+    anchor.scrollIntoView({ behavior })
+  } else {
+    window.scrollTo({ top: 0, behavior })
+    if (!first) document.getElementById('main').focus({ preventScroll: true })
+  }
+}
 
 export default function App() {
-  const [hash, setHash] = useState(window.location.hash)
+  const [{ path, hash }, setPlace] = useState(here)
   // Rooms stay lit when you leave the building and come back
   const [opened, setOpened] = useState([])
-  const page = pages[hash]
+  const page = pageAt(path)
   const shown = useRef(null)
   useLayoutEffect(() => {
-    let click = null
-    const remember = (e) => {
-      const link = e.target.closest('a[href^="#"]')
-      if (!link) return
-      click = { hash: link.hash, rect: link.getBoundingClientRect(), at: e.timeStamp }
+    // `from` is the clicked link's rectangle. Back and forward have none.
+    const change = (from) => {
+      const next = here()
+      // Links within a page just scroll
+      if (pageAt(next.path) === shown.current) return setPlace(next)
+      // Stop a smooth scroll that is still running, or it carries over to the new page
+      window.scrollTo({ top: window.scrollY, behavior: 'instant' })
+      // The update runs a frame later, when a quick second click may already have moved on
+      revealFrom(from, () => flushSync(() => setPlace(here())))
+    }
+    const click = (e) => {
+      const link = e.target.closest('a[href^="/"]')
+      if (!link || link.target || e.defaultPrevented || e.button) return
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      if (link.href === window.location.href) {
+        window.history.replaceState(null, '')
+        return settle(link.hash)
+      }
       // Remember the place in this history entry, so Back can return to it
       window.history.replaceState({ y: window.scrollY }, '')
       window.history.scrollRestoration = 'manual'
+      window.history.pushState(null, '', link.href)
+      change(link.getBoundingClientRect())
     }
-    const change = (e) => {
-      const next = window.location.hash
-      // Links within a page just scroll
-      if (pages[next] === shown.current) return setHash(next)
-      // Stop a smooth scroll that is still running, or it carries over to the new page
-      window.scrollTo({ top: window.scrollY, behavior: 'instant' })
-      // Back and forward have no click to grow from
-      const from = click?.hash === next && e.timeStamp - click.at < 500 ? click.rect : null
-      // The update runs a frame later, when a quick second click may already have moved on
-      revealFrom(from, () => flushSync(() => setHash(window.location.hash)))
-    }
-    window.addEventListener('click', remember, true)
-    window.addEventListener('hashchange', change)
+    const back = () => change(null)
+    window.addEventListener('click', click)
+    window.addEventListener('popstate', back)
     return () => {
-      window.removeEventListener('click', remember, true)
-      window.removeEventListener('hashchange', change)
+      window.removeEventListener('click', click)
+      window.removeEventListener('popstate', back)
     }
   }, [])
   useLayoutEffect(() => {
-    document.title = page ? page.title + ' · Vian Chen' : homeTitle
+    document.title = pages[path]?.title ?? 'Page not found · Vian Chen'
     const first = shown.current === null
-    const y = first ? undefined : window.history.state?.y
     const behavior = shown.current === page ? 'auto' : 'instant'
     shown.current = page
-    const anchor = ['#projects', '#contact'].includes(hash) && document.getElementById(hash.slice(1))
-    if (y !== undefined) {
-      document.getElementById('main').focus({ preventScroll: true })
-      window.scrollTo({ top: y, behavior })
-    } else if (anchor) {
-      anchor.focus({ preventScroll: true })
-      anchor.scrollIntoView({ behavior })
-    } else {
-      window.scrollTo({ top: 0, behavior })
-      if (!first) document.getElementById('main').focus({ preventScroll: true })
-    }
-  }, [hash, page])
+    settle(hash, { first, behavior })
+  }, [path, hash, page])
 
   return (
     <>
-      <Navbar key={hash} current={page?.current ?? hash} />
+      <Navbar key={path + hash} current={page?.current ?? path + hash} />
       <main tabIndex={-1} id="main">
         {page?.content ?? (
           <>

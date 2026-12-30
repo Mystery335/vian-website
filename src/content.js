@@ -12,9 +12,9 @@ export const links = {
 }
 
 export const nav = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#/work' },
-  { label: 'My Life', href: '#/my-life' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Experience', href: '/work' },
+  { label: 'My Life', href: '/my-life' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -34,7 +34,7 @@ export const rooms = [
     x: 0,
     y: 0,
     text: 'All my work expertise and experience.',
-    href: '#/work',
+    href: '/work',
     action: 'See my jobs',
   },
   {
@@ -43,7 +43,7 @@ export const rooms = [
     x: 6,
     y: 0,
     text: 'Modernizes old code and proves it still gives the same answers.',
-    href: '#/work/agentbox',
+    href: '/work/agentbox',
     action: 'Open AgentBox',
   },
   {
@@ -52,7 +52,7 @@ export const rooms = [
     x: 0,
     y: 6,
     text: 'The robot that won first place out of more than 220 teams.',
-    href: '#/work/roborowdy',
+    href: '/work/roborowdy',
     action: 'Open RoboRowdy',
   },
   {
@@ -61,7 +61,7 @@ export const rooms = [
     x: 6,
     y: 6,
     text: 'A glimpse into my personal life and interests.',
-    href: '#/my-life',
+    href: '/my-life',
     action: 'Open My Life',
   },
 ]

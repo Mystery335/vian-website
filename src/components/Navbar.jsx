@@ -14,7 +14,7 @@ const Navbar = ({ current }) => {
     return () => desktop.removeEventListener('change', close)
   }, [open])
 
-  // Contact and the skip link belong to every page. Keep its route in the hash.
+  // Contact and the skip link belong to every page. They scroll without changing the address.
   const navigate = (e) => {
     close()
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -24,10 +24,6 @@ const Navbar = ({ current }) => {
       const target = document.getElementById(hash.slice(1))
       target.focus({ preventScroll: true })
       target.scrollIntoView()
-    } else if (hash === window.location.hash && hash !== '#projects') {
-      e.preventDefault()
-      document.getElementById('main').focus({ preventScroll: true })
-      window.scrollTo({ top: 0 })
     }
   }
 
@@ -49,7 +45,7 @@ const Navbar = ({ current }) => {
         }}
       >
         <nav className="wrap" aria-label="Main">
-          <a className="logo" href="#top" onClick={navigate}>
+          <a className="logo" href="/" onClick={close}>
             Vian Chen
           </a>
           <button

@@ -10,7 +10,7 @@ function Feature({ project, title: Title, action, children }) {
         <div className="feature-text">
           <Title>{project.name}</Title>
           <p>{project.text}</p>
-          <a className="button" href={'#/work/' + project.id}>
+          <a className="button" href={'/work/' + project.id}>
             {action}
           </a>
         </div>
@@ -20,10 +20,10 @@ function Feature({ project, title: Title, action, children }) {
   )
 }
 
-export default function Projects({ standalone = false }) {
+export default function Projects() {
   return (
     <div id="projects" tabIndex={-1}>
-      <Feature project={robot} title={standalone ? 'h1' : 'h2'} action="See how RoboRowdy works">
+      <Feature project={robot} title="h2" action="See how RoboRowdy works">
         <RobotGame />
       </Feature>
       <Feature project={agentbox} title="h2" action="See how I built it">

@@ -83,7 +83,7 @@ export default function CaseFile({ project }) {
             <p>{body}</p>
           </section>
         ))}
-        <a className="button" href="#projects">
+        <a className="button" href="/#projects">
           Back to all projects
         </a>
       </div>
